@@ -43,7 +43,7 @@ Item {
         // Connected bluetooth devices
         Repeater {
             model: ScriptModel {
-                values: Bluetooth.devices.values.filter(d => d.state !== BluetoothDeviceState.Disconnected)
+                values: Config.bar.bluetooth.showDevices ? Bluetooth.devices.values.filter(d => d.state !== BluetoothDeviceState.Disconnected) : []
             }
 
             MaterialIcon {
